@@ -1,0 +1,13 @@
+{
+  "registry_version": "0.1",
+  "updated_at": "2026-07-19",
+  "brains": [
+    {
+      "handle": "tradersnow",
+      "display_name": "Matt's DeFi x AI Brain",
+      "system": "gbrain",
+      "topics": ["defi", "dex aggregation", "ai agents", "agent memory", "mcp", "ios development"],
+      "manifest": "brains/tradersnow.brain.json"
+    }
+  ]
+}

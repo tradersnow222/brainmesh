@@ -1,0 +1,19 @@
+{
+  "name": "brain-network",
+  "version": "0.1.0",
+  "description": "Publish your brain to the BrainMesh registry, discover other brains, follow them as read-only federated sources, and audit what external knowledge is mounted in your agent.",
+  "license": "MIT",
+  "homepage": "https://github.com/tradersnow222/brainmesh",
+  "skills": [
+    "publish-brain",
+    "search-registry",
+    "follow-brain",
+    "unfollow-audit"
+  ],
+  "runbooks": {
+    "bootstrap": "runbooks/bootstrap.md"
+  },
+  "unit_tests": [],
+  "e2e_tests": [],
+  "llm_evals": []
+}

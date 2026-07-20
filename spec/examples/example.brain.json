@@ -1,0 +1,37 @@
+{
+  "manifest_version": "0.1",
+  "handle": "alice",
+  "display_name": "Alice's Climate Tech Brain",
+  "owner": {
+    "name": "Alice Example",
+    "github": "alice-example",
+    "contact": "https://github.com/alice-example"
+  },
+  "system": {
+    "type": "gbrain",
+    "version": "0.41.x"
+  },
+  "public_subset": {
+    "repo_url": "https://github.com/alice-example/brain-public",
+    "branch": "main",
+    "paths": ["topics", "concepts", "writing"]
+  },
+  "endpoint": {
+    "mcp_url": "https://brain.alice.example/mcp",
+    "auth": "bearer",
+    "request_access": "Open an issue on the public subset repo to request a read token."
+  },
+  "topics": [
+    "climate tech",
+    "carbon markets",
+    "ai agents",
+    "agent memory"
+  ],
+  "schema_pack": "gbrain-base-v2",
+  "access_terms": "Free to read and mount. Attribute publicly quoted synthesis to Alice. No endpoint scraping beyond normal agent query rates.",
+  "updated_at": "2026-07-19",
+  "signing": {
+    "method": "minisign",
+    "public_key": "RWQexample_replace_with_your_minisign_public_key"
+  }
+}

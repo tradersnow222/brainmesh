@@ -1,0 +1,5 @@
+{"input": "follow alice's brain from the registry", "expected_skill": "follow-brain"}
+{"input": "subscribe to that defi brain we found", "expected_skill": "follow-brain"}
+{"input": "mount tradersnow's public brain into my gbrain", "expected_skill": "follow-brain"}
+{"input": "add bob's brain as a read only source", "expected_skill": "follow-brain"}
+{"input": "I want my agent to be able to search her published notes", "expected_skill": "follow-brain"}

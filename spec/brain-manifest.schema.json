@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/tradersnow222/brainmesh/main/spec/brain-manifest.schema.json",
+  "title": "BrainMesh Brain Manifest",
+  "description": "Describes one publicly discoverable second brain. System-agnostic: any MCP-fronted or git-published markdown store (GBrain, Obsidian, other) can publish one.",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "handle",
+    "display_name",
+    "owner",
+    "system",
+    "topics",
+    "access_terms",
+    "updated_at"
+  ],
+  "anyOf": [
+    { "required": ["public_subset"] },
+    { "required": ["endpoint"] }
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manifest_version": {
+      "const": "0.1",
+      "description": "Spec version this manifest targets."
+    },
+    "handle": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,38}$",
+      "description": "Registry-unique identifier. Lowercase, digits, hyphens. Filename must be <handle>.brain.json."
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "owner": {
+      "type": "object",
+      "required": ["name", "github"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "github": { "type": "string", "pattern": "^[A-Za-z0-9-]{1,39}$" },
+        "contact": { "type": "string", "maxLength": 200, "description": "Email, X handle, or URL. Optional but recommended." }
+      }
+    },
+    "system": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["gbrain", "obsidian", "other"] },
+        "version": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "maxLength": 80, "description": "Required context when type is other." }
+      }
+    },
+    "public_subset": {
+      "type": "object",
+      "description": "Git repo containing the published, public portion of the brain. Enables repo-mode following (clone + mount read-only).",
+      "required": ["repo_url"],
+      "additionalProperties": false,
+      "properties": {
+        "repo_url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "branch": { "type": "string", "default": "main", "maxLength": 100 },
+        "paths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Optional subdirectories that are the intended mount surface. Empty means whole repo."
+        }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "description": "Live MCP endpoint for endpoint-mode following. Optional: repo-only brains are first-class citizens.",
+      "required": ["mcp_url", "auth"],
+      "additionalProperties": false,
+      "properties": {
+        "mcp_url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "auth": { "enum": ["none", "bearer", "oauth2.1"] },
+        "issuer_url": { "type": "string", "format": "uri", "pattern": "^https://", "description": "Required when auth is oauth2.1." },
+        "request_access": { "type": "string", "maxLength": 300, "description": "How a stranger requests a read token (URL or instructions)." }
+      },
+      "if": { "properties": { "auth": { "const": "oauth2.1" } } },
+      "then": { "required": ["issuer_url"] }
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9 /+.-]{0,48}$" },
+      "description": "Lowercase topic tags. What this brain actually covers."
+    },
+    "schema_pack": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "For GBrain brains: the schema pack the public subset conforms to (e.g. gbrain-base-v2)."
+    },
+    "access_terms": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "description": "Plain-language terms: attribution expectations, allowed use, rate expectations for endpoint mode."
+    },
+    "terms_url": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "updated_at": {
+      "type": "string",
+      "format": "date",
+      "description": "Date this manifest was last updated (YYYY-MM-DD)."
+    },
+    "signing": {
+      "type": "object",
+      "description": "Reserved for v0.2+ content signing (see SECURITY.md). Publishing a key now is allowed and encouraged.",
+      "additionalProperties": false,
+      "properties": {
+        "method": { "enum": ["minisign", "ssh", "sigstore"] },
+        "public_key": { "type": "string", "maxLength": 2000 }
+      }
+    }
+  }
+}

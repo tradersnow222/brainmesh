@@ -1,0 +1,5 @@
+{"input": "what external brains are mounted in my agent right now", "expected_skill": "unfollow-audit"}
+{"input": "unfollow alice's brain", "expected_skill": "unfollow-audit"}
+{"input": "audit everything my brain pulls in from other people", "expected_skill": "unfollow-audit"}
+{"input": "remove that defi brain I followed last week", "expected_skill": "unfollow-audit"}
+{"input": "which followed sources are still quarantined", "expected_skill": "unfollow-audit"}

@@ -1,0 +1,34 @@
+{
+  "manifest_version": "0.1",
+  "handle": "tradersnow",
+  "display_name": "Matt's DeFi x AI Brain",
+  "owner": {
+    "name": "Matt",
+    "github": "tradersnow222",
+    "contact": "https://github.com/tradersnow222"
+  },
+  "system": {
+    "type": "gbrain",
+    "version": "0.41.x"
+  },
+  "public_subset": {
+    "repo_url": "https://github.com/tradersnow222/brain-public",
+    "branch": "main",
+    "paths": [
+      "topics",
+      "concepts",
+      "writing"
+    ]
+  },
+  "topics": [
+    "defi",
+    "dex aggregation",
+    "ai agents",
+    "agent memory",
+    "mcp",
+    "ios development"
+  ],
+  "schema_pack": "gbrain-base-v2",
+  "access_terms": "Free to read and mount. Attribute as 'Matt (tradersnow222)' if you quote synthesized output publicly. No scraping the endpoint beyond normal agent query rates.",
+  "updated_at": "2026-07-19"
+}

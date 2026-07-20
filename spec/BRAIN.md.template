@@ -1,0 +1,44 @@
+# {{display_name}}
+
+> The human-readable companion to `brain.json`. Put this file at the root of
+> your public subset repo. It is the first thing a stranger reads before
+> deciding to follow you, so treat it like a storefront.
+
+## Who
+
+{{owner.name}} ({{owner.github}} on GitHub). {{one-line bio}}
+
+## What this brain covers
+
+{{2-4 sentences on the actual knowledge inside: domains, depth, time range,
+what makes it worth following.}}
+
+Topics: {{topics, comma separated, matching brain.json}}
+
+## What is public vs private
+
+{{Be explicit. Example: "This subset contains my public notes on DeFi
+protocol design and AI agent tooling. Personal notes, people pages, and
+anything ingested from private conversations are excluded at export time."}}
+
+## How to follow
+
+Repo mode (recommended):
+
+```bash
+git clone {{public_subset.repo_url}} ~/brain-network/{{handle}}
+gbrain sources add bn-{{handle}} --path ~/brain-network/{{handle}}
+gbrain sync --source bn-{{handle}}
+```
+
+Endpoint mode: {{present only if you run one. State auth method and how to
+request a read token.}}
+
+## Access terms
+
+{{Mirror access_terms from brain.json, expand if needed.}}
+
+## Freshness
+
+{{How often the subset is re-exported. Example: "Nightly, from my GBrain
+dream cycle."}}

@@ -1,0 +1,5 @@
+{"input": "I want to publish my brain so other people can follow it", "expected_skill": "publish-brain"}
+{"input": "help me get listed on the brainmesh registry", "expected_skill": "publish-brain"}
+{"input": "create a brain.json manifest for my gbrain", "expected_skill": "publish-brain"}
+{"input": "make a public version of my notes that strangers can mount", "expected_skill": "publish-brain"}
+{"input": "share the public part of my second brain", "expected_skill": "publish-brain"}

@@ -1,0 +1,5 @@
+{"input": "find brains about defi and agent memory", "expected_skill": "search-registry"}
+{"input": "who on brainmesh knows about rust compilers", "expected_skill": "search-registry"}
+{"input": "search the registry for obsidian brains", "expected_skill": "search-registry"}
+{"input": "show me what's inside alice's brain before I follow it", "expected_skill": "search-registry"}
+{"input": "browse the brain network for anything on biotech", "expected_skill": "search-registry"}
